@@ -8,6 +8,7 @@ import app.grapheneos.backup.ui.choose.data.SelectionRepository
 import app.grapheneos.backup.ui.choose.data.SelectionRepositoryImpl
 import app.grapheneos.backup.ui.choose.data.freeSpaceReadings
 import app.grapheneos.backup.ui.choose.data.inventoryUpdates
+import app.grapheneos.backup.ui.choose.data.model.DataSelection
 import dev.mokkery.answering.returns
 import dev.mokkery.every
 import dev.mokkery.mock
@@ -40,6 +41,12 @@ internal fun createChooseViewModel(
         reducer = ChooseReducerImpl(),
         mainDispatcher = dispatcher,
     )
+}
+
+internal fun selectionRepositoryOf(selection: ReceiveChannel<DataSelection>): SelectionRepository {
+    return mock<SelectionRepository> {
+        every { observeSelection() } returns selection.receiveAsFlow()
+    }
 }
 
 internal fun ChooseViewModel.switchOffEveryCategory() {

@@ -24,6 +24,7 @@ import app.grapheneos.backup.ui.choose.component.StorageCard
 import app.grapheneos.backup.ui.choose.screen.model.CategorySummary
 import app.grapheneos.backup.ui.choose.screen.model.CategoryUiModel
 import app.grapheneos.backup.ui.choose.screen.model.ChooseUiState
+import app.grapheneos.backup.ui.choose.screen.model.MessagesCallsIncluded
 import app.grapheneos.backup.ui.choose.screen.model.StorageSelection
 import app.grapheneos.backup.ui.choose.screen.model.StorageUiModel
 import app.grapheneos.backup.ui.choose.screen.model.canStart
@@ -73,6 +74,7 @@ private val PreviewCategories = persistentListOf(
         summary = CategorySummary.MessagesCalls(
             smsCount = 4_812,
             callCount = 1_240,
+            included = MessagesCallsIncluded.SMS_AND_CALLS,
             sizeBytes = 560_000_000,
         ),
     ),

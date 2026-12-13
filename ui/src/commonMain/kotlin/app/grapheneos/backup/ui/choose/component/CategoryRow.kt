@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import app.grapheneos.backup.source.d2d.data.model.DataCategory
 import app.grapheneos.backup.ui.choose.screen.model.CategorySummary
 import app.grapheneos.backup.ui.choose.screen.model.CategoryUiModel
+import app.grapheneos.backup.ui.choose.screen.model.MessagesCallsIncluded
 import app.grapheneos.backup.ui.common.components.format.byteSizeOf
 import app.grapheneos.backup.ui.common.components.format.byteSizeText
 import app.grapheneos.backup.ui.common.components.format.englishPluralOf
@@ -60,12 +61,15 @@ import app.grapheneos.backup.ui.resources.cd_state_off
 import app.grapheneos.backup.ui.resources.cd_state_on
 import app.grapheneos.backup.ui.resources.choose_account_separator
 import app.grapheneos.backup.ui.resources.choose_count_apps
+import app.grapheneos.backup.ui.resources.choose_count_calls_one
+import app.grapheneos.backup.ui.resources.choose_count_calls_other
 import app.grapheneos.backup.ui.resources.choose_count_contacts
 import app.grapheneos.backup.ui.resources.choose_count_messages_one
 import app.grapheneos.backup.ui.resources.choose_count_messages_other
 import app.grapheneos.backup.ui.resources.choose_count_photos
 import app.grapheneos.backup.ui.resources.choose_count_settings_one
 import app.grapheneos.backup.ui.resources.choose_count_settings_other
+import app.grapheneos.backup.ui.resources.choose_count_sms
 import app.grapheneos.backup.ui.resources.choose_counting
 import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.StringResource
@@ -230,16 +234,9 @@ private fun countLine(
         }
 
         is CategorySummary.MessagesCalls -> {
-            val sms = formatCount(count = summary.smsCount)
-            val calls = formatCount(count = summary.callCount)
-
-            val line = englishPluralOf(
-                count = summary.callCount,
-                one = Res.string.choose_count_messages_one,
-                other = Res.string.choose_count_messages_other,
+            messagesCountLine(
+                summary = summary,
             )
-
-            stringResource(line, sms, calls)
         }
 
         is CategorySummary.Apps -> {
@@ -296,6 +293,38 @@ private fun contactsCountLine(
     }
 }
 
+@Composable
+private fun messagesCountLine(
+    summary: CategorySummary.MessagesCalls,
+): String {
+    val sms = formatCount(count = summary.smsCount)
+    val calls = formatCount(count = summary.callCount)
+
+    return when (summary.included) {
+        MessagesCallsIncluded.SMS_AND_CALLS -> {
+            val line = englishPluralOf(
+                count = summary.callCount,
+                one = Res.string.choose_count_messages_one,
+                other = Res.string.choose_count_messages_other,
+            )
+
+            stringResource(line, sms, calls)
+        }
+
+        MessagesCallsIncluded.SMS -> stringResource(Res.string.choose_count_sms, sms)
+
+        MessagesCallsIncluded.CALLS -> {
+            val line = englishPluralOf(
+                count = summary.callCount,
+                one = Res.string.choose_count_calls_one,
+                other = Res.string.choose_count_calls_other,
+            )
+
+            stringResource(line, calls)
+        }
+    }
+}
+
 private fun DataCategory.icon(): ImageVector {
     return when (this) {
         DataCategory.CONTACTS -> ContactsIcon
@@ -348,6 +377,7 @@ private fun CategoryRowPreview() {
                     summary = CategorySummary.MessagesCalls(
                         smsCount = 4_812,
                         callCount = 1_240,
+                        included = MessagesCallsIncluded.SMS_AND_CALLS,
                         sizeBytes = 120_000_000,
                     ),
                 ),

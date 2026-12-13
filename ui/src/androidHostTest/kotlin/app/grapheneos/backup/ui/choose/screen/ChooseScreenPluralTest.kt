@@ -7,6 +7,7 @@ import app.grapheneos.backup.source.d2d.data.model.DataCategory
 import app.grapheneos.backup.ui.choose.screen.model.CategorySummary
 import app.grapheneos.backup.ui.choose.screen.model.CategoryUiModel
 import app.grapheneos.backup.ui.choose.screen.model.ChooseUiState
+import app.grapheneos.backup.ui.choose.screen.model.MessagesCallsIncluded
 import kotlin.test.Test
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.runner.RunWith
@@ -58,6 +59,39 @@ internal class ChooseScreenPluralTest {
     }
 
     @Test
+    fun countLine_oneCallWithoutSms_showsCallInSingular() {
+        runComposeUiTest {
+            val screenModel = createChooseScreenModel(
+                initialUiState = messagesWithCalls(
+                    count = 1,
+                    included = MessagesCallsIncluded.CALLS,
+                ),
+            )
+
+            setChooseScreen(screenModel = screenModel)
+
+            onNodeWithText("1 call").assertIsDisplayed()
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "ja-rJP-w412dp-h915dp-port")
+    fun countLine_japaneseSystemOneCallWithoutSms_showsCallInSingular() {
+        runComposeUiTest {
+            val screenModel = createChooseScreenModel(
+                initialUiState = messagesWithCalls(
+                    count = 1,
+                    included = MessagesCallsIncluded.CALLS,
+                ),
+            )
+
+            setChooseScreen(screenModel = screenModel)
+
+            onNodeWithText("1 call").assertIsDisplayed()
+        }
+    }
+
+    @Test
     @Config(qualifiers = "ru-rRU-w412dp-h915dp-port")
     fun countLine_russianSystemManyGroups_showsGroupsInEnglishPlural() {
         runComposeUiTest {
@@ -85,13 +119,17 @@ internal class ChooseScreenPluralTest {
         }
     }
 
-    private fun messagesWithCalls(count: Int): ChooseUiState {
+    private fun messagesWithCalls(
+        count: Int,
+        included: MessagesCallsIncluded = MessagesCallsIncluded.SMS_AND_CALLS,
+    ): ChooseUiState {
         val messages = CategoryUiModel(
             category = DataCategory.MESSAGES_CALLS,
             checked = true,
             summary = CategorySummary.MessagesCalls(
                 smsCount = 4_812,
                 callCount = count,
+                included = included,
                 sizeBytes = 560_000_000,
             ),
         )

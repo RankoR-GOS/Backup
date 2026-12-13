@@ -14,9 +14,9 @@ internal val contactsInventory = CategoryInventory.Contacts(
 internal val messagesInventory = CategoryInventory.MessagesCalls(
     smsCount = 4_812,
     callCount = 1_240,
-    smsBytes = 500,
+    smsBytes = 400,
     attachmentBytes = 1_000,
-    callBytes = 500,
+    callBytes = 600,
 )
 
 internal val appsInventory = CategoryInventory.Apps(
