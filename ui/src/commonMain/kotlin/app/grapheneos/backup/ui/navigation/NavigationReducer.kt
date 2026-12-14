@@ -21,6 +21,12 @@ internal interface NavigationReducer {
         backStack: MutableList<NavKey>,
         destinations: List<NavKey>,
     )
+
+    fun replaceFrom(
+        backStack: MutableList<NavKey>,
+        from: NavKey,
+        destination: NavKey,
+    )
 }
 
 internal class NavigationReducerImpl : NavigationReducer {
@@ -65,5 +71,24 @@ internal class NavigationReducerImpl : NavigationReducer {
 
         backStack.clear()
         backStack.addAll(destinations)
+    }
+
+    override fun replaceFrom(
+        backStack: MutableList<NavKey>,
+        from: NavKey,
+        destination: NavKey,
+    ) {
+        val fromIndex = backStack.indexOf(from)
+
+        when {
+            fromIndex < 0 -> replaceTop(backStack = backStack, destination = destination)
+
+            else -> {
+                reset(
+                    backStack = backStack,
+                    destinations = backStack.take(fromIndex) + destination,
+                )
+            }
+        }
     }
 }

@@ -24,6 +24,9 @@ internal interface Navigator {
      */
     fun reset(destinations: List<NavKey>)
 
+    /** Replaces [from] and every destination above it, or only the top without [from]. */
+    fun replaceFrom(from: NavKey, destination: NavKey)
+
     fun back()
 
     fun finish()
@@ -52,6 +55,14 @@ internal class NavigatorImpl(
         navigationReducer.reset(
             backStack = backStack,
             destinations = destinations,
+        )
+    }
+
+    override fun replaceFrom(from: NavKey, destination: NavKey) {
+        navigationReducer.replaceFrom(
+            backStack = backStack,
+            from = from,
+            destination = destination,
         )
     }
 

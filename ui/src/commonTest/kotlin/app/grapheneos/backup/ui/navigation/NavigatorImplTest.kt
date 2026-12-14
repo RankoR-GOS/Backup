@@ -60,6 +60,19 @@ internal class NavigatorImplTest {
     }
 
     @Test
+    fun replaceFrom_always_appliesReducerToBackStack() {
+        navigator.replaceFrom(from = TestNavKey, destination = SecondTestNavKey)
+
+        verify {
+            navigationReducer.replaceFrom(
+                backStack = backStack,
+                from = TestNavKey,
+                destination = SecondTestNavKey,
+            )
+        }
+    }
+
+    @Test
     fun back_reducerPops_doesNotFinish() {
         every { navigationReducer.pop(backStack = any()) } returns true
 
