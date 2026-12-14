@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import app.grapheneos.backup.source.d2d.data.model.SourcePhone
-import app.grapheneos.backup.ui.common.components.Note
+import app.grapheneos.backup.ui.common.components.ActionNote
 import app.grapheneos.backup.ui.common.components.WaitingStatus
 import app.grapheneos.backup.ui.common.components.format.englishPluralOf
 import app.grapheneos.backup.ui.common.components.keyboardFocusRing
@@ -116,7 +116,7 @@ internal fun ConnectDetails(
             is ConnectUiState.Confirm -> {
                 // TODO(design Q3): the note names the confirm button on the other phone, whose label
                 //  differs between Android versions and vendors.
-                Note(
+                ActionNote(
                     icon = TouchAppIcon,
                     title = Res.string.connect_confirm_note,
                     modifier = Modifier

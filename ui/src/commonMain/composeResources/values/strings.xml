@@ -79,6 +79,9 @@
     <string name="storage_nothing">Nothing selected</string>
     <string name="storage_free_device">%1$s free on this device</string>
 
+    <!-- Messages & calls -->
+    <string name="msgs_whole_note">Copied as a whole: you can’t pick individual chats, numbers or calls.</string>
+
     <!-- Problems: device -->
     <string name="p_access_title">No access to the other phone</string>
     <string name="p_access_body">Access was declined in Android’s prompt. The transfer can’t continue without it.</string>
