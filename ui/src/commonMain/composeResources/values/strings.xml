@@ -6,6 +6,7 @@
     <string name="action_close">Close</string>
     <string name="action_turn_on">Turn on</string>
     <string name="action_turn_off">Turn off</string>
+    <string name="cd_back">Back</string>
     <string name="label_this_device">This device</string>
     <string name="label_other_phone">Other phone</string>
     <string name="label_size_bytes">%1$s B</string>
@@ -80,6 +81,12 @@
     <string name="storage_free_device">%1$s free on this device</string>
 
     <!-- Messages & calls -->
+    <string name="msgs_sms">SMS &amp; MMS</string>
+    <string name="msgs_sms_count_one">%1$s message</string>
+    <string name="msgs_sms_count_other">%1$s messages</string>
+    <string name="msgs_attachments">Include attachments</string>
+    <string name="msgs_attachments_meta">%1$s · photos and videos from MMS</string>
+    <string name="msgs_calls">Call history</string>
     <string name="msgs_whole_note">Copied as a whole: you can’t pick individual chats, numbers or calls.</string>
 
     <!-- Problems: device -->

@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
+import app.grapheneos.backup.ui.choose.messages.navigation.messagesCallsEntries
 import app.grapheneos.backup.ui.choose.navigation.chooseEntries
 import app.grapheneos.backup.ui.connect.navigation.connectEntries
 import app.grapheneos.backup.ui.core.DeviceTheme
@@ -27,6 +28,8 @@ public fun DeviceBackupApp(
                 connectEntries()
 
                 chooseEntries()
+
+                messagesCallsEntries()
             }
         }
 

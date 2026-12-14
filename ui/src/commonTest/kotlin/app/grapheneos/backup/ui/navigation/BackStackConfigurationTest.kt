@@ -1,6 +1,7 @@
 package app.grapheneos.backup.ui.navigation
 
 import androidx.navigation3.runtime.NavKey
+import app.grapheneos.backup.ui.choose.messages.navigation.MessagesCallsNavKey
 import app.grapheneos.backup.ui.choose.navigation.ChooseDataNavKey
 import app.grapheneos.backup.ui.connect.navigation.ConnectPhoneNavKey
 import app.grapheneos.backup.ui.connect.navigation.ConnectionId
@@ -93,6 +94,36 @@ internal class BackStackConfigurationTest {
     @Test
     fun backStackConfiguration_chooseDataSerialName_hasSerializerToRestore() {
         val serialName = serializer<ChooseDataNavKey>().descriptor.serialName
+
+        val deserializer = backStackConfiguration.serializersModule.getPolymorphic(
+            baseClass = NavKey::class,
+            serializedClassName = serialName,
+        )
+
+        assertEquals(
+            expected = serialName,
+            actual = deserializer?.descriptor?.serialName,
+        )
+    }
+
+    @Test
+    fun backStackConfiguration_messagesCallsKey_hasSerializerToSave() {
+        val serialName = serializer<MessagesCallsNavKey>().descriptor.serialName
+
+        val serializer = backStackConfiguration.serializersModule.getPolymorphic(
+            baseClass = NavKey::class,
+            value = MessagesCallsNavKey(connectionId = ConnectionId(value = "1")),
+        )
+
+        assertEquals(
+            expected = serialName,
+            actual = serializer?.descriptor?.serialName,
+        )
+    }
+
+    @Test
+    fun backStackConfiguration_messagesCallsSerialName_hasSerializerToRestore() {
+        val serialName = serializer<MessagesCallsNavKey>().descriptor.serialName
 
         val deserializer = backStackConfiguration.serializersModule.getPolymorphic(
             baseClass = NavKey::class,
