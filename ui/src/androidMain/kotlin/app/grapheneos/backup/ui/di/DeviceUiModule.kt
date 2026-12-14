@@ -42,13 +42,13 @@ public val deviceUiModule: Module = module {
 
     single<InventorySource> { InventorySourceImpl() }
 
-    // Each Choose screen gets its own selection; category screens will need to share it.
-    factory<SelectionRepository> { SelectionRepositoryImpl() }
+    single<SelectionRepository> { SelectionRepositoryImpl() }
 
     factory<ChooseReducer> { ChooseReducerImpl() }
 
-    viewModel {
+    viewModel { parameters ->
         ChooseViewModel(
+            connectionId = parameters.get(),
             inventorySource = get(),
             freeSpaceSource = get(),
             selectionRepository = get(),
