@@ -10,6 +10,9 @@ import app.grapheneos.backup.ui.choose.data.FreeSpaceSource
 import app.grapheneos.backup.ui.choose.data.FreeSpaceSourceImpl
 import app.grapheneos.backup.ui.choose.data.SelectionRepository
 import app.grapheneos.backup.ui.choose.data.SelectionRepositoryImpl
+import app.grapheneos.backup.ui.choose.messages.screen.MessagesCallsReducer
+import app.grapheneos.backup.ui.choose.messages.screen.MessagesCallsReducerImpl
+import app.grapheneos.backup.ui.choose.messages.screen.MessagesCallsViewModel
 import app.grapheneos.backup.ui.choose.screen.ChooseReducer
 import app.grapheneos.backup.ui.choose.screen.ChooseReducerImpl
 import app.grapheneos.backup.ui.choose.screen.ChooseViewModel
@@ -51,6 +54,18 @@ public val deviceUiModule: Module = module {
             connectionId = parameters.get(),
             inventorySource = get(),
             freeSpaceSource = get(),
+            selectionRepository = get(),
+            reducer = get(),
+            mainDispatcher = get(qualifier = MainDispatcher),
+        )
+    }
+
+    factory<MessagesCallsReducer> { MessagesCallsReducerImpl() }
+
+    viewModel { parameters ->
+        MessagesCallsViewModel(
+            connectionId = parameters.get(),
+            inventorySource = get(),
             selectionRepository = get(),
             reducer = get(),
             mainDispatcher = get(qualifier = MainDispatcher),
